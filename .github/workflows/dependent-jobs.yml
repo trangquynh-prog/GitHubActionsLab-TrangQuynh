@@ -1,0 +1,49 @@
+## YAML Template.
+---
+name: Workflow 1 - Dependent Jobs (build -> test -> deploy)
+
+on:
+  push:
+    branches: [ "master" ]
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show start message
+        run: echo "Building application..."
+
+      - name: Simulate build work
+        run: |
+          echo "Compiling..."
+          sleep 3
+          echo "Build finished!"
+
+  test:
+    name: Test
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show start message
+        run: echo "Running tests..."
+
+      - name: Simulate test run
+        run: |
+          echo "Executing unit tests..."
+          sleep 3
+          echo "All tests passed!"
+
+  deploy:
+    name: Deploy
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show start message
+        run: echo "Deploying application..."
+
+      - name: Simulate deployment
+        run: |
+          echo "Deploying to server..."
+          sleep 3
+          echo "Deployment successful!"
